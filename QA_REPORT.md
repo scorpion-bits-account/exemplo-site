@@ -121,7 +121,14 @@ Celular 98 / 100 / 100 / 100 (LCP 1,9 s) · Desktop 98 / 100 / 100 / 100 (LCP 1,
 - O **CMS `/admin`** do site atual não foi reproduzido (sem acesso). A demo usa arquivos de dados.
 - Os dados de pedidos ficam apenas no `localStorage` do navegador do visitante.
 
-## 7. Como repetir
+## 7. Versão estática (GitHub Pages)
+
+Exportação com `GITHUB_PAGES=true`, servida localmente em `/exemplo-site/` (como no Pages):
+- ✅ Build sem erros, 19 páginas estáticas
+- ✅ `node scripts/qa.mjs` → **56/56** (o teste de `robots.txt` não se aplica em subpasta)
+- ✅ 5 rotas × 2 resoluções (1440×900, 390×844): rolagem horizontal 0, nenhum erro de console, imagens carregando com o prefixo
+
+## 8. Como repetir
 
 ```bash
 npm run build && npx next start -p 3000

@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
+import { arquivo } from "@/lib/caminho";
 
 export function Marca({ compacta = false, onNavigate }: { compacta?: boolean; onNavigate?: () => void }) {
   return (
     <Link href="/" onNavigate={onNavigate} className="group flex items-center gap-3" aria-label="Bob Log Transportes — página inicial">
       <Image
-        src="/images/logo-boblog-256.webp"
+        src={arquivo("/images/logo-boblog-256.webp")}
         alt=""
         width={256}
         height={256}

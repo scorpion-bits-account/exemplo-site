@@ -5,6 +5,7 @@ import { empresa } from "@/data/empresa";
 import { servicos } from "@/data/servicos";
 import { IconeServico } from "@/components/ui/icone-servico";
 import { BotaoWhatsApp } from "@/components/whatsapp/botao-whatsapp";
+import { arquivo } from "@/lib/caminho";
 
 export function Hero() {
   return (
@@ -77,7 +78,7 @@ export function Hero() {
           <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-[5/6]">
             <div className="grain chamfer-lg absolute inset-0 overflow-hidden bg-asfalto-800">
               <Image
-                src="/images/veiculo-prancha-iveco.webp"
+                src={arquivo("/images/veiculo-prancha-iveco.webp")}
                 alt="Caminhão prancha da Bob Log Transportes, usado no guincho 24 horas"
                 fill
                 preload

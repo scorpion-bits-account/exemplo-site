@@ -56,7 +56,7 @@ export function FluxoOrcamento() {
       setDados({ ...base, servico: valido.slug });
       setEtapa(1);
       setRecuperado(Boolean(rascunho && rascunho.dados.servico === valido.slug && rascunho.dados.origem));
-      window.history.replaceState(null, "", "/orcamento");
+      window.history.replaceState(null, "", window.location.pathname);
     } else if (rascunho && rascunho.etapa < 4) {
       setDados(rascunho.dados);
       setEtapa(rascunho.etapa);

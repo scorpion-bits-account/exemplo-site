@@ -1,3 +1,5 @@
+import { arquivo } from "@/lib/caminho";
+
 /**
  * SERVIÇOS — baseados exclusivamente no conteúdo do site atual.
  * Nenhum serviço novo foi criado. "Noite & finais de semana", que no site atual
@@ -61,7 +63,7 @@ export const servicos: Servico[] = [
       "Entregas no mesmo dia, conforme disponibilidade",
     ],
     imagem: {
-      src: "/images/veiculo-furgao-fiorino.webp",
+      src: arquivo("/images/veiculo-furgao-fiorino.webp"),
       alt: "Furgão branco da Bob Log usado em fretes e carretos rápidos pela cidade",
     },
     formulario: {
@@ -98,7 +100,7 @@ export const servicos: Servico[] = [
       "Mudanças fora do horário comercial",
     ],
     imagem: {
-      src: "/images/veiculo-bau-hr.webp",
+      src: arquivo("/images/veiculo-bau-hr.webp"),
       alt: "Caminhão baú fechado da Bob Log, que protege a mudança do sol e da chuva",
     },
     formulario: {
@@ -135,7 +137,7 @@ export const servicos: Servico[] = [
       "Atendimento à noite e em feriados",
     ],
     imagem: {
-      src: "/images/veiculo-prancha-iveco.webp",
+      src: arquivo("/images/veiculo-prancha-iveco.webp"),
       alt: "Caminhão prancha da Bob Log para guincho e transporte de veículos",
     },
     formulario: {
@@ -210,7 +212,7 @@ export const servicos: Servico[] = [
       "Cargas que exigem carroceria aberta",
     ],
     imagem: {
-      src: "/images/veiculo-carroceria-hr.webp",
+      src: arquivo("/images/veiculo-carroceria-hr.webp"),
       alt: "Caminhão de carroceria aberta da Bob Log para cargas grandes e fora de medida",
     },
     formulario: {

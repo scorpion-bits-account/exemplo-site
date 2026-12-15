@@ -4,6 +4,7 @@ import { ArrowRight, Check, CircleAlert, X } from "lucide-react";
 import { AntesDepois } from "@/components/apresentacao/antes-depois";
 import { HistoricoDemo } from "@/components/apresentacao/historico-demo";
 import { dominios, integracoes, melhorias } from "@/data/apresentacao";
+import { arquivo } from "@/lib/caminho";
 
 export const metadata: Metadata = {
   title: "Proposta ScorpionBits",
@@ -50,11 +51,11 @@ export default function PaginaApresentacao() {
           <h2 id="comp" className="display t-h2 mt-4">Antes × depois</h2>
           <div className="mt-12 grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-8">
-              <AntesDepois antes="/apresentacao/antes-desktop.png" depois="/apresentacao/depois-desktop.png" largura={1440} altura={900} rotulo="Computador, 1440 × 900" />
+              <AntesDepois antes={arquivo("/apresentacao/antes-desktop.png")} depois={arquivo("/apresentacao/depois-desktop.png")} largura={1440} altura={900} rotulo="Computador, 1440 × 900" />
             </div>
             <div className="lg:col-span-4">
               <div className="mx-auto max-w-[260px]">
-                <AntesDepois antes="/apresentacao/antes-mobile.png" depois="/apresentacao/depois-mobile.png" largura={390} altura={844} rotulo="Celular, 390 × 844" />
+                <AntesDepois antes={arquivo("/apresentacao/antes-mobile.png")} depois={arquivo("/apresentacao/depois-mobile.png")} largura={390} altura={844} rotulo="Celular, 390 × 844" />
               </div>
             </div>
           </div>

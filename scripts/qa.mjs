@@ -108,7 +108,7 @@ await fluxoOrcamento({ width: 390, height: 844 }, "mobile");
   const p = await ctx.newPage();
   await p.goto(base + "/");
   await p.getByRole("link", { name: "Guincho", exact: true }).click();
-  await p.waitForURL("**/orcamento");
+  await p.waitForURL(/\/orcamento\/?$/);
   await p.getByRole("heading", { name: "Onde está o veículo?" }).waitFor();
   ok("Seletor do hero leva ao orçamento com guincho pré-selecionado", true);
   ok("Guincho tem opção 'Agora / urgente'", await p.getByText("Agora / urgente").isVisible());
@@ -136,7 +136,7 @@ await fluxoOrcamento({ width: 390, height: 844 }, "mobile");
   ok("Esc fecha o menu mobile", await p.locator("#menu-mobile").isHidden());
   await p.getByRole("button", { name: "Abrir menu" }).click();
   await p.locator("#menu-mobile").getByRole("link", { name: /Dúvidas/ }).click();
-  await p.waitForURL("**/duvidas");
+  await p.waitForURL(/\/duvidas\/?$/);
   ok("Link do menu navega e fecha o menu", await p.locator("#menu-mobile").isHidden());
   await ctx.close();
 }
@@ -205,14 +205,18 @@ await fluxoOrcamento({ width: 390, height: 844 }, "mobile");
   }
   const quebrados = [];
   for (const h of hrefs) {
-    const r = await p.request.get(base + h);
+    const r = await p.request.get(new URL(h, base).href); // href já traz o basePath, se houver
     if (r.status() !== 200) quebrados.push(`${h} (${r.status()})`);
   }
   ok(`Links internos (${hrefs.size}) sem quebra`, quebrados.length === 0, quebrados.join(", "));
 
   // Indexação bloqueada
-  const robots = await (await p.request.get(base + "/robots.txt")).text();
-  ok("robots.txt bloqueia tudo na demo", /Disallow: \/\s*$/m.test(robots));
+  // Em subpasta (GitHub Pages) robots.txt não se aplica: só vale na raiz do domínio.
+  if (new URL(base).pathname.length > 1) console.log("➖ robots.txt: não se aplica em subpasta (proteção pela meta noindex)");
+  else {
+    const robots = await (await p.request.get(base + "/robots.txt")).text();
+    ok("robots.txt bloqueia tudo na demo", /Disallow: \/\s*$/m.test(robots));
+  }
   await p.goto(base + "/", { waitUntil: "networkidle" });
   ok("meta robots noindex", (await p.locator('meta[name="robots"]').getAttribute("content"))?.includes("noindex"));
   const h1s = await p.locator("h1").count();

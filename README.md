@@ -108,6 +108,26 @@ Resultados atuais: ver `QA_REPORT.md` (57/57 testes, Lighthouse 97–100).
 3. Ativar a **proteção de acesso** da prévia (Vercel: Deployment Protection).
 4. O `vercel.json` adiciona `X-Robots-Tag: noindex`, uma camada extra contra indexação.
 
+### GitHub Pages (demonstração pública)
+Endereço: **https://scorpion-bits-account.github.io/exemplo-site/**
+
+- Publicação automática pelo workflow `.github/workflows/pages.yml` a cada push em `main` ou `claude/sweet-brahmagupta-j6dcg9` (ou manualmente em Actions → "GitHub Pages" → Run workflow).
+- No repositório: Settings → Pages → Source: **GitHub Actions**.
+- O build usa `GITHUB_PAGES=true`, que liga `output: "export"`, `basePath: "/exemplo-site"`, `trailingSlash` e imagens sem otimização, e desliga Cache Components (ainda incompatível com exportação estática). Sem a variável, o build normal não muda.
+- Caminhos de arquivos de `public/` usados em imagens passam por `arquivo()` (`src/lib/caminho.ts`) para receber o prefixo.
+- **Diferenças em relação à Vercel:** sem senha (qualquer pessoa com o link acessa); `robots.txt`, `sitemap.xml` e manifest não são gerados, porque numa subpasta eles não valem. A demo continua fora do Google pela meta `noindex` em todas as páginas. O GitHub Pages não deve hospedar o site oficial da empresa (as regras do GitHub não permitem uso como hospedagem comercial).
+
+Testar a exportação localmente:
+```bash
+GITHUB_PAGES=true npm run build
+```
+```bash
+mkdir -p /tmp/pages && ln -sfn "$PWD/out" /tmp/pages/exemplo-site && python3 -m http.server 8080 -d /tmp/pages
+```
+```bash
+BASE_URL=http://localhost:8080/exemplo-site npm run qa
+```
+
 ### Produção (após aprovação e confirmação das pendências)
 1. Responder às pendências obrigatórias de `PENDENCIAS_CLIENTE.md` e atualizar `src/data/`.
 2. Hospedagem **em conta do cliente**, num plano que permita uso comercial (o plano Hobby da Vercel não permite; ver `DOMINIO_E_HOSPEDAGEM.md`).
