@@ -62,6 +62,7 @@ export function CenaServicos() {
           x: () => -distancia(),
           ease: "none",
           scrollTrigger: {
+            id: "servicos",
             trigger: secao.querySelector(".srv-palco"),
             pin: true,
             start: "top top",

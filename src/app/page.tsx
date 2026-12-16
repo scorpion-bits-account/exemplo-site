@@ -2,6 +2,7 @@ import { PalcoJornada } from "@/components/cinema/palco-jornada";
 import { CenaServicos } from "@/components/cinema/cena-servicos";
 import { CenaCompromisso } from "@/components/cinema/cena-compromisso";
 import { CenaDestino } from "@/components/cinema/cena-destino";
+import { SnapCenas } from "@/components/cinema/snap-cenas";
 
 export default function Inicio() {
   return (
@@ -10,6 +11,7 @@ export default function Inicio() {
       <CenaServicos />
       <CenaCompromisso />
       <CenaDestino />
+      <SnapCenas />
     </div>
   );
 }

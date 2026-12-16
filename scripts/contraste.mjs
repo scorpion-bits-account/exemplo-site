@@ -4,6 +4,7 @@
 // trecho, o pior contraste (percentil 5 do fundo). Ignora texto decorativo (aria-hidden) e
 // texto em transição (opacidade efetiva < 0,98), que é contado à parte.
 // Uso: BASE_URL=http://localhost:3000 node scripts/contraste.mjs [rota] [larguraxaltura] [passos]
+// Na home, use a rota "/?semsnap": sem o snap entre cenas o script mede também o meio das transições.
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");

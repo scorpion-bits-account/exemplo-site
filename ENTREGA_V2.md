@@ -20,6 +20,14 @@ A V1 era uma landing page escura com fotos atrás do texto e seções de cards. 
 | **06 · Your Next Destination** | "Qual é o seu próximo destino?" é uma frase-formulário: "Preciso de [serviço] saindo de [origem] para [destino] em [data] levando [carga]." Um manifesto de viagem se monta ao lado em tempo real. "Continuar orçamento" salva o rascunho e abre `/orcamento` já na etapa 2, com os campos preenchidos. Também é possível enviar pelo WhatsApp (simulado). |
 | **07 · Final** | Rodapé com chamada final, telefone em destaque, navegação, base, redes ("em atualização") e a marca "BOBLOG" monumental se dissolvendo. |
 
+**Rolagem por etapas (snap), a pedido do cliente.** Um toque na rolagem (roda do mouse, gesto, seta ou Page Down) leva até a próxima cena, e para cima volta à anterior. A cena anda até lá com a animação tocando no caminho.
+
+- **Paradas:** abertura → o que a Boblog move → da origem ao destino → mapa do Brasil → abertura dos serviços → cada serviço → compromisso → cada um dos 4 compromissos → como funciona → orçamento → rodapé.
+- **Blocos mais altos que a tela** (painéis de serviço e orçamento no celular) ganham uma parada extra, com o fim do bloco no pé da tela, para nada ser pulado.
+- **Não afeta:** a navegação por Tab (o snap se suspende para o foco não ser puxado) nem quem ativa "reduzir movimento" no sistema (rolagem livre).
+- **Para testes:** `?semsnap` na URL desliga o snap.
+- **Implementação:** `src/components/cinema/snap-cenas.tsx`. Isso substitui a regra original do briefing ("não capture a rolagem") por decisão do cliente.
+
 Também mudaram:
 
 - **Cabeçalho flutuante em cápsulas sólidas.** Fica legível sobre qualquer cena, clara ou escura.
@@ -120,7 +128,7 @@ npm run dev
 BASE_URL=http://localhost:3000 npm run qa
 ```
 ```bash
-BASE_URL=http://localhost:3000 npm run contraste -- / 1440x900 60
+BASE_URL=http://localhost:3000 npm run contraste -- "/?semsnap" 1440x900 60
 ```
 
 ## 7. Critério final — respostas honestas

@@ -107,6 +107,7 @@ export function PalcoJornada() {
         const tl = gsap.timeline({
           defaults: { ease: "none" },
           scrollTrigger: {
+            id: "palco",
             trigger: cena,
             pin: true,
             start: "top top",
@@ -179,6 +180,8 @@ export function PalcoJornada() {
           );
 
         // 03: a jornada — o mundo se move, o caminhão segue
+        // Paradas da rolagem por etapas (snap-cenas.tsx): cada uma é uma cena em repouso
+        tl.addLabel("abertura", 0).addLabel("o-que-move", 21);
         const J0 = 32;
         const J1 = 72;
         const dur = J1 - J0;
@@ -250,6 +253,7 @@ export function PalcoJornada() {
           );
 
         // 03b: a câmera sobe — vista aérea do Brasil
+        tl.addLabel("origem", J0 + 13);
         const A = J1;
         tl.fromTo(
           q(".bloco-mapa"),
