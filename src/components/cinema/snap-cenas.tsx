@@ -90,7 +90,8 @@ function paradas(): { pontos: number[]; fixos: [number, number][] } {
         const passos = Math.ceil((fim - p) / (vh * 0.85));
         for (let k = 1; k < passos; k++) final.push(Math.round(p + ((fim - p) * k) / passos));
       }
-      if (fim - p > 40 && prox - fim > 40) final.push(fim);
+      // passos muito curtos (menos de 1/4 de tela) mais atrapalham do que ajudam
+      if (fim - p > Math.max(40, vh * 0.25) && prox - fim > 40) final.push(fim);
     }
   });
   return { pontos: final, fixos };
@@ -170,19 +171,21 @@ export function SnapCenas() {
       };
       window.addEventListener("keydown", aoTeclar);
 
-      // Barra de rolagem arrastada (e qualquer outra rolagem que escape): encaixa na parada mais próxima ao soltar
+      // Rolagem que não passa pelo Observer (barra de rolagem arrastada, roda sobre o mapa do Google,
+      // que é um iframe): ao parar, segue para a próxima parada no sentido em que a pessoa rolou
       ScrollTrigger.create({
         id: "snap-cenas",
         start: 0,
         end: "max",
         snap: {
-          snapTo: (valor) => {
-            if (animando || Date.now() < suspensoAte.current) return valor;
+          snapTo: (valor, self) => {
+            if (animando || Date.now() < suspensoAte.current || !self) return valor;
             const max = ScrollTrigger.maxScroll(window);
             const y = valor * max;
             const { pontos } = paradas();
-            const perto = pontos.reduce((a, b) => (Math.abs(b - y) < Math.abs(a - y) ? b : a), pontos[0] ?? y);
-            return perto / max;
+            if (pontos.some((p) => Math.abs(p - y) < 6)) return valor;
+            const alvo = self.direction > 0 ? pontos.find((p) => p > y) : [...pontos].reverse().find((p) => p < y);
+            return alvo === undefined ? valor : alvo / max;
           },
           duration: { min: 0.3, max: 0.9 },
           delay: 0.12,
