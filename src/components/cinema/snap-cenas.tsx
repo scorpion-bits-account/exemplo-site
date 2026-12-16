@@ -13,7 +13,7 @@
  * `?semsnap` na URL desliga (usado pelos testes automatizados de contraste).
  */
 import { useRef } from "react";
-import { gsap, useGSAP, ScrollTrigger } from "@/lib/gsap";
+import { gsap, useGSAP, ScrollTrigger, Observer } from "@/lib/gsap";
 
 const absTopo = (el: Element) => el.getBoundingClientRect().top + window.scrollY;
 
@@ -92,6 +92,8 @@ function paradas(): { pontos: number[]; fixos: [number, number][] } {
   return { pontos: final, fixos };
 }
 
+const EDITAVEL = "input, select, textarea, button, a, [contenteditable], [role=button]";
+
 export function SnapCenas() {
   const suspensoAte = useRef(0);
 
@@ -99,33 +101,95 @@ export function SnapCenas() {
     if (new URLSearchParams(window.location.search).has("semsnap")) return;
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      // Tab leva o foco até links de outras cenas (ver aoFocar nas cenas): o snap não pode puxar de volta
+      let animando = false;
+      let cauda = false; // eventos que sobram do mesmo gesto (inércia do trackpad, dedo ainda arrastando)
+      let ultimo = 0;
+
+      const ir = (dir: 1 | -1) => {
+        const agora = Date.now();
+        const intervalo = agora - ultimo;
+        ultimo = agora;
+        if (animando) return;
+        if (cauda) {
+          if (intervalo < 160) return; // ainda é o mesmo gesto
+          cauda = false;
+        }
+        const y = window.scrollY;
+        const { pontos } = paradas();
+        const alvo = dir > 0 ? pontos.find((p) => p > y + 6) : [...pontos].reverse().find((p) => p < y - 6);
+        if (alvo === undefined) return;
+        animando = true;
+        const dist = Math.abs(alvo - y) / window.innerHeight;
+        gsap.to(window, {
+          scrollTo: { y: alvo, autoKill: false },
+          duration: Math.min(1.1, Math.max(0.55, 0.35 + dist * 0.3)),
+          ease: "power2.inOut",
+          overwrite: true,
+          onComplete: () => {
+            animando = false;
+            cauda = true;
+            ultimo = Date.now();
+          },
+        });
+      };
+
+      // Roda do mouse, trackpad e toque: o gesto já dispara a ida à próxima parada, sem esperar a rolagem nativa
+      const obs = Observer.create({
+        target: window,
+        type: "wheel,touch",
+        wheelSpeed: -1,
+        tolerance: 8,
+        preventDefault: true,
+        ignore: ".overflow-y-auto",
+        onUp: () => ir(1),
+        onDown: () => ir(-1),
+        onPress: () => {
+          cauda = false; // novo toque na tela é um gesto novo
+        },
+      });
+
+      // Teclas de rolagem seguem as mesmas paradas; Tab leva o foco a links de outras cenas (ver aoFocar)
       const aoTeclar = (e: KeyboardEvent) => {
-        if (e.key === "Tab") suspensoAte.current = Date.now() + 900;
+        if (e.key === "Tab") {
+          suspensoAte.current = Date.now() + 900;
+          return;
+        }
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        const alvo = e.target as HTMLElement | null;
+        if (alvo?.closest?.(EDITAVEL) && e.key !== "PageDown" && e.key !== "PageUp") return;
+        const desce = e.key === "ArrowDown" || e.key === "PageDown" || (e.key === " " && !e.shiftKey);
+        const sobe = e.key === "ArrowUp" || e.key === "PageUp" || (e.key === " " && e.shiftKey);
+        if (!desce && !sobe) return;
+        e.preventDefault();
+        cauda = false;
+        ir(desce ? 1 : -1);
       };
       window.addEventListener("keydown", aoTeclar);
 
+      // Barra de rolagem arrastada (e qualquer outra rolagem que escape): encaixa na parada mais próxima ao soltar
       ScrollTrigger.create({
         id: "snap-cenas",
         start: 0,
         end: "max",
         snap: {
-          snapTo: (valor, self) => {
-            if (Date.now() < suspensoAte.current || !self) return valor;
+          snapTo: (valor) => {
+            if (animando || Date.now() < suspensoAte.current) return valor;
             const max = ScrollTrigger.maxScroll(window);
             const y = valor * max;
             const { pontos } = paradas();
-            if (pontos.some((p) => Math.abs(p - y) < 6)) return valor; // já está numa parada
-            const alvo = self.direction > 0 ? pontos.find((p) => p > y) : [...pontos].reverse().find((p) => p < y);
-            return alvo === undefined ? valor : alvo / max;
+            const perto = pontos.reduce((a, b) => (Math.abs(b - y) < Math.abs(a - y) ? b : a), pontos[0] ?? y);
+            return perto / max;
           },
-          duration: { min: 0.45, max: 1.3 },
-          delay: 0.06,
+          duration: { min: 0.3, max: 0.9 },
+          delay: 0.12,
           ease: "power2.inOut",
           inertia: false,
         },
       });
-      return () => window.removeEventListener("keydown", aoTeclar);
+      return () => {
+        obs.kill();
+        window.removeEventListener("keydown", aoTeclar);
+      };
     });
     return () => mm.revert();
   });

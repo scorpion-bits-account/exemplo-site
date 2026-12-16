@@ -6,10 +6,12 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
+import { Observer } from "gsap/Observer";
+import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import { useGSAP } from "@gsap/react";
 
 if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger, MotionPathPlugin, useGSAP);
+  gsap.registerPlugin(ScrollTrigger, MotionPathPlugin, Observer, ScrollToPlugin, useGSAP);
 }
 
 /** Perfis de movimento (gsap.matchMedia). */
@@ -19,4 +21,4 @@ export const PERFIS = {
   reduzido: "(prefers-reduced-motion: reduce)",
 } as const;
 
-export { gsap, ScrollTrigger, MotionPathPlugin, useGSAP };
+export { gsap, ScrollTrigger, MotionPathPlugin, Observer, useGSAP };
