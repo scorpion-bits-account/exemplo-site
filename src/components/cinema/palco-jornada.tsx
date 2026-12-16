@@ -109,7 +109,14 @@ export function PalcoJornada() {
         }
 
         /* ---------- Timeline guiada pela rolagem ---------- */
-        const subida = desktop ? "-26vh" : "-24vh";
+        // Quanto a faixa do chão sobe na cena 02. No compacto, calculado para as rodas pararem logo acima da lista.
+        const subida = desktop
+          ? "-26vh"
+          : () => {
+              const lista = q(".faixa-lista")[0].getBoundingClientRect().top - cena.getBoundingClientRect().top;
+              const rodas = cena.offsetHeight * 0.88;
+              return Math.min(0, lista - 14 - rodas);
+            };
         const tl = gsap.timeline({
           defaults: { ease: "none" },
           scrollTrigger: {

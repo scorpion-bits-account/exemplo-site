@@ -788,3 +788,7 @@
   .rdp-chegada { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: end; }
   .rdp-colunas { grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 3vw; }
 }
+@media (max-width: 1023.98px) and (max-height: 740px) and (prefers-reduced-motion: no-preference) {
+  .js .bloco-faixa .faixa-sub { display: none; }
+  .js .bloco-faixa .faixa-lista { gap: 0.5rem; }
+}
