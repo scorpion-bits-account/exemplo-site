@@ -22,11 +22,16 @@ A V1 era uma landing page escura com fotos atrás do texto e seções de cards. 
 
 **Rolagem por etapas (snap), a pedido do cliente.** Um toque na rolagem (roda do mouse, gesto, seta ou Page Down) leva até a próxima cena, e para cima volta à anterior. A cena anda até lá com a animação tocando no caminho.
 
-- **Paradas:** abertura → o que a Boblog move → da origem ao destino → mapa do Brasil → abertura dos serviços → cada serviço → compromisso → cada um dos 4 compromissos → como funciona → orçamento → rodapé.
+- **Paradas:** abertura → o que a Boblog move → da origem ao destino → mapa do Brasil → abertura dos serviços → cada serviço → compromisso → cada um dos 4 compromissos → como funciona → onde atendemos → orçamento → rodapé.
+- **Resposta imediata:** o gesto já dispara a ida à próxima parada, sem esperar a rolagem nativa terminar (GSAP Observer + ScrollToPlugin). A barra de rolagem arrastada encaixa na parada mais próxima.
 - **Blocos mais altos que a tela** (painéis de serviço e orçamento no celular) ganham uma parada extra, com o fim do bloco no pé da tela, para nada ser pulado.
 - **Não afeta:** a navegação por Tab (o snap se suspende para o foco não ser puxado) nem quem ativa "reduzir movimento" no sistema (rolagem livre).
 - **Para testes:** `?semsnap` na URL desliga o snap.
 - **Implementação:** `src/components/cinema/snap-cenas.tsx`. Isso substitui a regra original do briefing ("não capture a rolagem") por decisão do cliente.
+
+**Onde atendemos (mapa real), a pedido do cliente.** Entre o compromisso e o orçamento, a home ganhou "Brasília como base. O Brasil como destino.", com um mapa do Google Maps incorporado (sem chave de API e sem custo). O mapa usa a mesma região que o site atual já publica, Total Ville, Santa Maria (bairro e CEP). A quadra continua fora do texto até o proprietário confirmar. O mesmo mapa substituiu a ilustração "em breve" em `/contato` e entrou em `/atendimento`. Componente: `src/components/cinema/cena-onde.tsx`.
+
+**Caminhão redesenhado.** A ilustração lateral (`caminhao-lateral.tsx`) agora é um caminhão baú moderno, com cabine avançada inclinada, defletor de teto, para-brisa e coluna, janela e porta com maçaneta, retrovisor com braço, para-choque, farol envolvente com pisca, caixa de roda, baú de alumínio com trilhos rebitados, colunas e dobradiças, lanternas, paralama das rodas duplas, para-barro, tanque com cintas e rodas de aço maiores. Continua sendo ilustração, não foto da frota.
 
 Também mudaram:
 

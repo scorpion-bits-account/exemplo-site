@@ -804,3 +804,24 @@
   .hero-acoes.hero-apoio { animation-delay: 1s; }
   .indicador-rolagem { animation: apoio-entra 0.8s ease-out 1.6s both; }
 }
+
+/* =====================================================================
+   ONDE ATENDEMOS · mapa real (Google Maps incorporado)
+   ===================================================================== */
+.onde { background: var(--color-noite); color: var(--color-osso); padding: var(--section) 0; border-top: 1px solid var(--color-linha); }
+.onde-grade { display: grid; gap: 3rem; }
+.onde-titulo {
+  margin-top: 1rem;
+  font-family: var(--font-display); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(2.5rem, 5vw, 5.25rem); line-height: 0.9;
+}
+.onde-lista { margin-top: 2.5rem; display: grid; gap: 1.25rem; max-width: 30rem; }
+.onde-lista li { display: flex; gap: 0.875rem; color: #cfcbc2; line-height: 1.5; }
+.onde-lista strong { display: block; color: var(--color-osso); font-weight: 700; }
+.onde-mapa { position: relative; margin: 0; border: 1px solid var(--color-linha); background: #121212; }
+.onde-mapa::before { content: ""; position: absolute; left: -1px; top: -1px; width: 72px; height: 4px; background: var(--color-ouro); z-index: 1; }
+.onde-mapa iframe { display: block; width: 100%; height: clamp(320px, 52vh, 520px); border: 0; filter: saturate(0.85); }
+.onde-mapa figcaption { display: flex; align-items: center; gap: 0.5rem; padding: 0.875rem 1rem; font-size: 0.875rem; color: #cfcbc2; border-top: 1px solid var(--color-linha); }
+@media (min-width: 1024px) {
+  .onde-grade { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 5vw; align-items: center; }
+}

@@ -5,6 +5,7 @@ import { MapaRotaBrasil } from "@/components/ui/mapa-rota-brasil";
 import { ChamadaFinal } from "@/components/home/secoes";
 import { regioesDF } from "@/data/regioes";
 import { empresa } from "@/data/empresa";
+import { MapaGoogle, MAPA_LINK } from "@/components/cinema/cena-onde";
 
 export const metadata: Metadata = {
   title: "Onde atendemos — Todo o DF e transporte interestadual",
@@ -26,6 +27,24 @@ export default function PaginaAtendimento() {
       <section aria-label="Verificador de região" className="section pt-14">
         <div className="container-bl">
           <VerificadorRegiao />
+        </div>
+      </section>
+
+      <section aria-labelledby="mapa-base" className="section border-t border-asfalto-700 pt-14">
+        <div className="container-bl grid items-center gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="label text-sinal-400">Nossa base</p>
+            <h2 id="mapa-base" className="display mt-3 text-4xl">{empresa.localizacao.bairro}</h2>
+            <p className="mt-3 text-concreto-300">
+              Saímos de Santa Maria para todo o Distrito Federal e para qualquer estado do Brasil.
+            </p>
+            <a className="btn btn-secondary mt-6 inline-flex" href={MAPA_LINK} target="_blank" rel="noopener noreferrer">
+              Abrir no Google Maps <span className="sr-only">(abre em nova aba)</span>
+            </a>
+          </div>
+          <div className="lg:col-span-7">
+            <MapaGoogle />
+          </div>
         </div>
       </section>
 

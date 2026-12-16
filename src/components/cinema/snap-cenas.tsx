@@ -53,6 +53,10 @@ function paradas(): { pontos: number[]; fixos: [number, number][] } {
   const cf = document.querySelector(".cf");
   if (cf) pontos.push(absTopo(cf) - topoFixo - 24);
 
+  // Onde atendemos (mapa)
+  const onde = document.querySelector(".onde");
+  if (onde) pontos.push(absTopo(onde));
+
   // Cenas 06 e 07
   const dst = document.querySelector(".dst");
   if (dst) pontos.push(absTopo(dst));

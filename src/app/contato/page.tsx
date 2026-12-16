@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MapaGoogle, MAPA_LINK } from "@/components/cinema/cena-onde";
 import Link from "next/link";
 import { ArrowRight, Clock, MapPin, Phone, ShieldAlert } from "lucide-react";
 import { CabecalhoPagina } from "@/components/ui/cabecalho-pagina";
@@ -86,32 +87,21 @@ export default function PaginaContato() {
         </div>
       </section>
 
-      {/* Pré-visualização da futura integração com Google Maps / Perfil da Empresa */}
+      {/* Mapa real da região de atendimento (mesma consulta que o site atual já publica) */}
       <section aria-labelledby="maps" className="border-t border-asfalto-700 bg-asfalto-900 py-16">
         <div className="container-bl grid items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="label text-sinal-400">Em breve</p>
-            <h2 id="maps" className="display mt-3 text-4xl">Bob Log no Google Maps</h2>
+            <p className="label text-sinal-400">Onde atendemos</p>
+            <h2 id="maps" className="display mt-3 text-4xl">Brasília como base, o Brasil como destino</h2>
             <p className="mt-3 text-concreto-300">
-              Na versão final, esta área exibirá o Perfil da Empresa no Google — com área de atendimento, horário e avaliações reais de clientes — sem expor o endereço residencial.
+              Base em {empresa.localizacao.bairro}. Atendemos todo o Distrito Federal e fazemos transporte interestadual para qualquer estado.
             </p>
+            <a className="btn btn-secondary mt-6 inline-flex" href={MAPA_LINK} target="_blank" rel="noopener noreferrer">
+              Abrir no Google Maps <span className="sr-only">(abre em nova aba)</span>
+            </a>
           </div>
           <div className="lg:col-span-7">
-            <div className="relative overflow-hidden border border-asfalto-700 bg-asfalto-950 p-5">
-              <div aria-hidden className="absolute inset-0 opacity-30 [background-image:linear-gradient(#3b3b40_1px,transparent_1px),linear-gradient(90deg,#3b3b40_1px,transparent_1px)] [background-size:32px_32px]" />
-              <div className="relative max-w-sm bg-osso-50 p-5 text-asfalto-950 shadow-[0_30px_80px_-20px_rgb(0_0_0/.6)]">
-                <p className="text-lg font-bold">{empresa.nome}</p>
-                <p className="text-sm text-concreto-600">Empresa de mudanças · Brasília, DF</p>
-                <p className="mt-2 text-sm"><span className="font-semibold text-[#1e8e3e]">Aberto 24 horas</span></p>
-                <p className="mt-1 text-sm text-concreto-600">Atende em: Distrito Federal e região</p>
-                <div className="mt-4 grid grid-cols-3 gap-2 text-center text-xs font-semibold text-[#1a73e8]">
-                  <span className="border border-osso-200 py-2">Ligar</span>
-                  <span className="border border-osso-200 py-2">Site</span>
-                  <span className="border border-osso-200 py-2">WhatsApp</span>
-                </div>
-                <p className="mt-3 text-[11px] text-concreto-600">Ilustração da integração — não é um perfil real.</p>
-              </div>
-            </div>
+            <MapaGoogle />
           </div>
         </div>
       </section>

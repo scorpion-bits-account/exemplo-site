@@ -113,7 +113,7 @@ export function VerificadorRegiao() {
         <div className="border border-asfalto-700 bg-asfalto-900 p-4 sm:p-6">
           <MapaDF destaque={resultado?.tipo === "df" && NO_MAPA.has(resultado.nome) ? resultado.nome : null} />
         </div>
-        <p className="mt-3 text-xs text-concreto-300">Mapa esquemático, fora de escala. Integração com Google Maps prevista para a versão final.</p>
+        <p className="mt-3 text-xs text-concreto-300">Mapa esquemático, fora de escala. O mapa real da nossa base está logo abaixo.</p>
       </div>
     </div>
   );

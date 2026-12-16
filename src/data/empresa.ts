@@ -47,6 +47,9 @@ export const empresa = {
      */
     enderecoCompleto: "Quadra 106, Total Ville Santa Maria — Brasília-DF · CEP 72549-650",
     exibirEnderecoCompleto: false,
+    /** Região mostrada no mapa: a mesma consulta que o site atual já publica (bairro e CEP, sem a quadra). */
+    bairro: "Total Ville, Santa Maria",
+    mapaConsulta: "Total Ville Santa Maria Brasília DF 72549-650",
     confirmado: false,
   },
 
