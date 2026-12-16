@@ -792,3 +792,15 @@
   .js .bloco-faixa .faixa-sub { display: none; }
   .js .bloco-faixa .faixa-lista { gap: 0.5rem; }
 }
+
+/* Entrada da abertura em CSS: roda na primeira pintura, sem depender da hidratação */
+@keyframes hl-entra { from { transform: translateY(115%); } to { transform: none; } }
+@keyframes apoio-entra { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hl-entra { animation: hl-entra 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s both; }
+  .hero-linha + .hero-linha .hl-entra { animation-delay: 0.45s; }
+  .hero-apoio { animation: apoio-entra 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.8s both; }
+  .hero-sub.hero-apoio { animation-delay: 0.9s; }
+  .hero-acoes.hero-apoio { animation-delay: 1s; }
+  .indicador-rolagem { animation: apoio-entra 0.8s ease-out 1.6s both; }
+}

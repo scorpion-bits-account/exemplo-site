@@ -1,3 +1,5 @@
+> **V2 (branch `claude/cinematic-v2`):** este documento descreve o sistema da V1. A V2 substituiu paleta, tipografia e componentes. Os tokens vigentes estão em `src/app/globals.css` (`@theme`) e a justificativa, com os contrastes medidos, em [`CINEMATIC_DESIGN_PLAN.md`](CINEMATIC_DESIGN_PLAN.md). Resumo: noite `#080808` · carvão `#101010` · grafite `#1B1B1A` · osso `#F5F3EE` · metal `#A1A1A1` · ouro `#E8B54A` (só destaque) · ouro-escuro `#7A5812` (texto dourado sobre claro); Barlow Condensed 600–800 + itálico 800 para display, Manrope para texto; botões retos (raio 2 px), sem chanfros; cabeçalho em cápsulas sólidas.
+
 # Design System — Boblog · "Sinal & Asfalto"
 
 Direção **Industrial Premium**, derivada do próprio logotipo da Boblog: hexágono preto, amarelo de sinalização e faixas de estrada. A ideia central é que **o site se comporte como sinalização rodoviária**: contraste alto, leitura instantânea e informação objetiva.

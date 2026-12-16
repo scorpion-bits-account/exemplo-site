@@ -70,3 +70,22 @@ O site atual **já tinha boas notas técnicas**. A nova versão mantém esse ní
 | Imagem transmitida | Anúncio / panfleto | Empresa de transporte organizada |
 | Presença no Google | Sem estrutura para crescer | 12 páginas, dados estruturados e plano de Perfil da Empresa |
 | Risco de informação errada | Frota, redes antigas, endereço residencial | Dados centralizados; itens não confirmados ficam ocultos |
+
+
+---
+
+## V2 — "A Journey in Motion"
+
+![Abertura no desktop: original, V1 e V2](docs/screenshots/comparativo-v2/abertura-desktop.jpg)
+![Abertura no celular: original, V1 e V2](docs/screenshots/comparativo-v2/abertura-mobile.jpg)
+![V2, cenas 02 e 03](docs/screenshots/comparativo-v2/v2-cenas-01-03.jpg)
+![V2, cenas 04 a 06](docs/screenshots/comparativo-v2/v2-cenas-04-06.jpg)
+
+| | V1 | V2 |
+|---|---|---|
+| Abertura | Foto da frota escurecida + título + seletor de serviços | Caminhão ilustrado entrando em cena, título monumental, mundo em camadas |
+| Narrativa | Seções independentes com *fade-in* | Uma câmera contínua: estrada → Brasília → vista aérea do Brasil → serviços → compromisso → orçamento |
+| Serviços | Grade de cards | Trilho horizontal fixo, um painel com identidade própria por serviço |
+| Orçamento na home | Botões | Frase-formulário com manifesto ao vivo, que continua no fluxo de 5 etapas |
+| Contraste | Medido em estado final | Medido **durante a rolagem**, 61 posições por resolução |
+| Lighthouse celular (Performance) | 97–100 | 75 (simulado) · LCP real 1,55 s |

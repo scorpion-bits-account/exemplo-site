@@ -1,3 +1,19 @@
+# QA — V2 "A Journey in Motion"
+
+Resumo (detalhes em [`ENTREGA_V2.md`](ENTREGA_V2.md), seção 4):
+
+- **Funcional:** `scripts/qa.mjs` 63/63 contra a exportação estática em `/exemplo-site/`, incluindo os novos fluxos da home (cena 06 → rascunho → orçamento; cena 04 → orçamento do serviço).
+- **Contraste durante a animação:** `scripts/contraste.mjs` mede o pior contraste de cada trecho de texto visível em 61 posições de rolagem, com o texto removido da captura do fundo e considerando máscaras, recortes e camadas fixas.
+- **Teclado:** 45/45 paradas de Tab visíveis. O foco leva as cenas fixas até o link.
+- **Movimento reduzido:** sequência estática completa, sem palco fixo.
+- **Overflow:** 0 em 1920×1080, 1440×900, 768×1024, 390×844 e 360×640.
+- **Lighthouse** (com gzip): desktop 89/100/100, celular 75/100/100 (Performance/Acessibilidade/Boas práticas). SEO 66 por causa do `noindex` da demo. LCP real no celular emulado: 1,55 s.
+- **Ciclos de refinamento:** quatro (composição; contraste em movimento; acessibilidade e interação; celular e desempenho). Ver ENTREGA_V2.md.
+
+---
+
+# QA — V1 (histórico)
+
 # Relatório de QA — demonstração Bob Log Transportes
 
 > Testes executados em **15/12/2026** sobre o **build de produção** (`next build` + `next start`), Chromium headless (Playwright), localidade `pt-BR`, fuso `America/Sao_Paulo`.

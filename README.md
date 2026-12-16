@@ -3,12 +3,16 @@
 > **Demonstração não oficial** desenvolvida pela ScorpionBits para apresentação comercial.
 > Não está indexada, não envia mensagens e não altera o site original (`boblogtransportes.vercel.app`).
 
+> **V2 — "A Journey in Motion"** (branch `claude/cinematic-v2`): home reconstruída como uma sequência cinematográfica guiada pela rolagem (GSAP ScrollTrigger). Ver [`ENTREGA_V2.md`](ENTREGA_V2.md) e [`CINEMATIC_DESIGN_PLAN.md`](CINEMATIC_DESIGN_PLAN.md). A V1 está preservada na branch `claude/sweet-brahmagupta-j6dcg9`.
+
 Protótipo navegável de alta fidelidade: 12 páginas, orçamento guiado em 5 etapas com mensagem para o WhatsApp, páginas por serviço, verificador de região, dúvidas com busca, e uma página de apresentação (`/apresentacao`) com antes e depois, roteiro e escopos.
 
 ## Documentos
 
 | Arquivo | Conteúdo |
 |---|---|
+| [`ENTREGA_V2.md`](ENTREGA_V2.md) | **V2:** alterações, tecnologias, assets e origens, testes, limitações, publicação |
+| [`CINEMATIC_DESIGN_PLAN.md`](CINEMATIC_DESIGN_PLAN.md) | **V2:** direção criativa, storyboard, paleta, tipografia, assets, animação, mobile |
 | [`MASTER_PLAN.md`](MASTER_PLAN.md) | Plano mestre, direções de hero (A/B/C) e decisão |
 | [`AUDITORIA_SITE.md`](AUDITORIA_SITE.md) | Auditoria do site atual com evidências e prioridades |
 | [`DESIGN_RESEARCH.md`](DESIGN_RESEARCH.md) | Referências de mercado analisadas |
@@ -21,13 +25,13 @@ Protótipo navegável de alta fidelidade: 12 páginas, orçamento guiado em 5 et
 | [`PROPOSTA_COMERCIAL.md`](PROPOSTA_COMERCIAL.md) | Três escopos (sem preços) |
 | [`QA_REPORT.md`](QA_REPORT.md) | Testes, ciclos de revisão, Lighthouse, limitações |
 
-Capturas: `docs/screenshots/antes/`, `docs/screenshots/depois/` (6 resoluções), `docs/screenshots/depois/fluxos/`, `docs/screenshots/comparativo/`, `docs/screenshots/direcoes/`, `docs/screenshots/referencias/`.
+Capturas: `docs/screenshots/v2/` (sequência de rolagem da V2 em 4 resoluções), `docs/screenshots/comparativo-v2/`, `docs/screenshots/antes/`, `docs/screenshots/depois/` (6 resoluções), `docs/screenshots/depois/fluxos/`, `docs/screenshots/comparativo/`, `docs/screenshots/direcoes/`, `docs/screenshots/referencias/`.
 
 ## Tecnologias
 
-Next.js 16.5 (App Router, Turbopack, Cache Components) · React 19 · TypeScript · Tailwind CSS 4 · Lucide · Motion. Sem banco de dados, sem autenticação, sem APIs externas.
+Next.js 16.5 (App Router, Turbopack, Cache Components) · React 19 · TypeScript · Tailwind CSS 4 · **GSAP 3.15 + ScrollTrigger + MotionPath** (V2) · Lucide · Motion. Sem banco de dados, sem autenticação, sem APIs externas.
 
-Fontes: Barlow Condensed, Manrope e JetBrains Mono (licença SIL OFL, via `next/font`, servidas pelo próprio site). Ícones: Lucide (ISC). Ícones de Instagram/Facebook desenhados no projeto. Fotos e logotipo: do próprio cliente (site atual).
+Fontes: Barlow Condensed e Manrope (a V2 removeu a JetBrains Mono) (licença SIL OFL, via `next/font`, servidas pelo próprio site). Ícones: Lucide (ISC). Ícones de Instagram/Facebook desenhados no projeto. Fotos e logotipo: do próprio cliente (site atual). Ilustrações da V2 (caminhão, cenário de Brasília, mapa): SVG original; contorno do Brasil: Natural Earth (domínio público).
 
 ## Executar
 

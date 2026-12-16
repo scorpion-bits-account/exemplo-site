@@ -65,7 +65,9 @@ export function PalcoJornada() {
           ".mapa-rota-principal",
         )!;
 
-        /* ---------- Entrada (carregamento, não rolagem) ---------- */
+        /* ---------- Entrada (carregamento, não rolagem) ----------
+           Título, apoio e indicador entram por animação CSS (globals.css): aparecem já na primeira
+           pintura, sem esperar o JavaScript — melhor LCP. Aqui só o caminhão chega. */
         if (window.scrollY < 40) {
           const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
           intro
@@ -77,7 +79,7 @@ export function PalcoJornada() {
             )
             .from(
               q(".fantasma-in"),
-              { autoAlpha: 0, x: "8vw", duration: 2.4 },
+              { x: "8vw", duration: 2.4 },
               0.2,
             )
             .from(
@@ -90,21 +92,6 @@ export function PalcoJornada() {
                 ease: "none",
               },
               1.7,
-            )
-            .from(
-              q(".hl-entra"),
-              { yPercent: 115, duration: 1.1, stagger: 0.1 },
-              0.5,
-            )
-            .from(
-              q(".hero-apoio"),
-              { autoAlpha: 0, y: 24, duration: 0.9, stagger: 0.1 },
-              1.0,
-            )
-            .from(
-              q(".indicador-rolagem"),
-              { autoAlpha: 0, duration: 0.8 },
-              1.8,
             );
         }
 

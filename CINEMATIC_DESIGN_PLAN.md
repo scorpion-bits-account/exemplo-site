@@ -1,4 +1,6 @@
 # BOBLOG — A JOURNEY IN MOTION
+
+> **Status:** implementado na branch `claude/cinematic-v2`. Resultados, testes, desvios do plano e limitações estão em [`ENTREGA_V2.md`](ENTREGA_V2.md). Desvio principal: a cena 05 usa ilustração (compartimento de carga) em vez de fotos humanas, porque não há fotos reais de embalagem e carregamento e o brief proíbe inventá-las.
 ### Plano de direção criativa · Cinematic Web Experience V2
 
 > Branch: `claude/cinematic-v2` (a versão anterior fica preservada em `claude/sweet-brahmagupta-j6dcg9`).
