@@ -113,20 +113,26 @@ export function BeiraEstrada({ className, largura = 6000 }: { className?: string
           <rect x={x + 62} y="36" width="22" height="7" rx="2" fill="#2a2a28" />
         </g>
       ))}
-      {placas.map(([x, t1, t2]) => (
-        <g key={x}>
-          <rect x={x + 20} y="110" width="8" height="150" fill="#2a2a28" />
-          <rect x={x + 232} y="110" width="8" height="150" fill="#2a2a28" />
-          <rect x={x} y="40" width="260" height="96" rx="6" fill="#0f5132" />
-          <rect x={x + 6} y="46" width="248" height="84" rx="4" fill="none" stroke="#f5f3ee" strokeWidth="3" />
-          <text x={x + 130} y="92" textAnchor="middle" fill="#f5f3ee" fontFamily="var(--font-barlow), 'Arial Narrow', sans-serif" fontWeight="700" fontSize="36" letterSpacing="1">
-            {t1}
-          </text>
-          <text x={x + 130} y="118" textAnchor="middle" fill="#f5f3ee" fontFamily="var(--font-manrope), sans-serif" fontWeight="700" fontSize="13" letterSpacing="2">
-            {t2}
-          </text>
-        </g>
-      ))}
+      {placas.map(([x, t1, t2]) => {
+        // largura da placa conforme o texto mais longo (letras condensadas ≈ 0,62 do corpo)
+        const w = Math.max(260, Math.ceil(Math.max(t1.length * 36 * 0.5, t2.length * 15 * 0.62) + 56));
+        const interno = w - 40;
+        const caber = (n: number, corpo: number, f: number) => (n * corpo * f > interno ? { textLength: interno, lengthAdjust: "spacingAndGlyphs" as const } : {});
+        return (
+          <g key={x}>
+            <rect x={x + 20} y="110" width="8" height="150" fill="#2a2a28" />
+            <rect x={x + w - 28} y="110" width="8" height="150" fill="#2a2a28" />
+            <rect x={x} y="40" width={w} height="96" rx="6" fill="#0f5132" />
+            <rect x={x + 6} y="46" width={w - 12} height="84" rx="4" fill="none" stroke="#f5f3ee" strokeWidth="3" />
+            <text x={x + w / 2} y="92" textAnchor="middle" fill="#f5f3ee" fontFamily="var(--font-barlow), 'Arial Narrow', sans-serif" fontWeight="700" fontSize="36" letterSpacing="1" {...caber(t1.length, 36, 0.5)}>
+              {t1}
+            </text>
+            <text x={x + w / 2} y="119" textAnchor="middle" fill="#f5f3ee" fontFamily="var(--font-barlow), 'Arial Narrow', sans-serif" fontWeight="600" fontSize="15" letterSpacing="1.5" {...caber(t2.length, 15, 0.62)}>
+              {t2}
+            </text>
+          </g>
+        );
+      })}
     </svg>
   );
 }
