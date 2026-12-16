@@ -102,24 +102,49 @@ async function fluxoOrcamento(vp, sufixo) {
 await fluxoOrcamento({ width: 1440, height: 900 }, "desktop");
 await fluxoOrcamento({ width: 390, height: 844 }, "mobile");
 
-// Pré-seleção via ?servico= e rascunho
+// Cena 06 da home ("Qual é o seu próximo destino?") → rascunho → orçamento pré-preenchido
 {
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, locale: "pt-BR", timezoneId: "America/Sao_Paulo" });
   const p = await ctx.newPage();
-  await p.goto(base + "/");
-  await p.getByRole("link", { name: "Guincho", exact: true }).click();
+  const erros = [];
+  p.on("pageerror", (e) => erros.push(e.message));
+  await p.goto(base + "/", { waitUntil: "networkidle" });
+  const cena = p.locator("section.dst");
+  await cena.scrollIntoViewIfNeeded();
+  await cena.getByRole("button", { name: "Continuar orçamento" }).click();
+  ok("Cena 06: exige serviço", await cena.getByText("Escolha um serviço para continuar.").isVisible());
+  await cena.getByLabel("Serviço").selectOption("guincho-24h");
+  ok("Cena 06: carga muda conforme o serviço", await cena.getByLabel("Tipo de veículo").isVisible());
+  await cena.getByLabel("Onde o veículo está").fill("Taguatinga — DF");
+  await cena.getByLabel("Para onde levar").fill("Asa Sul");
+  await cena.getByLabel("Tipo de veículo").selectOption("Moto");
+  ok("Cena 06: manifesto acompanha o formulário", (await cena.locator(".dst-manifesto").textContent()).includes("Taguatinga — DF"));
+  await cena.getByRole("button", { name: "Enviar pelo WhatsApp" }).click();
+  ok("Cena 06: WhatsApp abre o simulador com o pedido", (await p.locator("dialog[open]").textContent()).includes("Taguatinga"));
+  await p.keyboard.press("Escape");
+  await p.screenshot({ path: `${saida}/home-cena-06.jpg` });
+  await cena.getByRole("button", { name: "Continuar orçamento" }).click();
   await p.waitForURL(/\/orcamento\/?$/);
   await p.getByRole("heading", { name: "Onde está o veículo?" }).waitFor();
-  ok("Seletor do hero leva ao orçamento com guincho pré-selecionado", true);
+  ok("Cena 06 leva ao orçamento com guincho pré-selecionado", true);
+  ok("Origem chega preenchida", (await p.getByLabel("Onde o veículo está").inputValue()) === "Taguatinga — DF");
   ok("Guincho tem opção 'Agora / urgente'", await p.getByText("Agora / urgente").isVisible());
-  await p.getByLabel("Onde o veículo está").fill("Taguatinga — DF");
+  await p.getByLabel("Onde o veículo está").fill("Taguatinga Norte — DF");
   await p.waitForTimeout(600);
   await p.reload({ waitUntil: "networkidle" });
-  ok("Rascunho recuperado após recarregar", (await p.getByLabel("Onde o veículo está").inputValue()) === "Taguatinga — DF");
+  ok("Rascunho recuperado após recarregar", (await p.getByLabel("Onde o veículo está").inputValue()) === "Taguatinga Norte — DF");
   ok("Aviso de rascunho recuperado", await p.getByText("Continuamos de onde você parou.").isVisible());
   await p.getByRole("button", { name: "Começar do zero" }).click();
   await p.waitForTimeout(700);
   ok("'Começar do zero' reinicia", await p.getByRole("heading", { name: "Qual serviço você precisa?" }).isVisible());
+
+  // Cena 04: o botão de cada serviço leva ao orçamento daquele serviço
+  await p.goto(base + "/", { waitUntil: "networkidle" });
+  await p.locator(".srv").getByRole("link", { name: /Orçar mudança/ }).click();
+  await p.waitForURL(/\/orcamento\/?$/);
+  const etapaMudanca = await p.getByRole("heading", { name: "Conte sobre o transporte." }).waitFor({ timeout: 8000 }).then(() => true, () => false);
+  ok("Cena 04: 'Orçar mudança' pré-seleciona Mudanças", etapaMudanca && (await p.getByText("Tipo de mudança").first().isVisible()));
+  ok("Home e fluxo sem erros de JavaScript", erros.length === 0, erros.join(" | "));
   await ctx.close();
 }
 

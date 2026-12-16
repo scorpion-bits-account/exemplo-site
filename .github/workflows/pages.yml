@@ -7,7 +7,7 @@ name: GitHub Pages
 
 on:
   push:
-    branches: [main, claude/sweet-brahmagupta-j6dcg9]
+    branches: [main, claude/sweet-brahmagupta-j6dcg9, claude/cinematic-v2]
   workflow_dispatch:
 
 permissions:
