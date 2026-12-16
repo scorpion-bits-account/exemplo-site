@@ -11,6 +11,8 @@
     "capturas": "node scripts/capturas.mjs"
   },
   "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "gsap": "^3.15.1",
     "lucide-react": "^1.92.0",
     "motion": "^15.0.3",
     "next": "16.5.2",

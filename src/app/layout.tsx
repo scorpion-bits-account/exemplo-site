@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow_Condensed, JetBrains_Mono, Manrope } from "next/font/google";
+import { Barlow_Condensed, Manrope } from "next/font/google";
 import "./globals.css";
 import { empresa, MODO_DEMO } from "@/data/empresa";
 import { Cabecalho } from "@/components/layout/cabecalho";
@@ -13,6 +13,7 @@ import { DadosEstruturados } from "@/components/seo/dados-estruturados";
 const barlow = Barlow_Condensed({
   subsets: ["latin"],
   weight: ["600", "700", "800"],
+  style: ["normal", "italic"],
   variable: "--font-barlow",
   display: "swap",
 });
@@ -20,12 +21,6 @@ const manrope = Manrope({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-manrope",
-  display: "swap",
-});
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["500"],
-  variable: "--font-jetbrains",
   display: "swap",
 });
 
@@ -54,13 +49,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0b0c",
+  themeColor: "#080808",
   colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${barlow.variable} ${manrope.variable} ${jetbrains.variable}`}>
+    <html lang="pt-BR" suppressHydrationWarning className={`${barlow.variable} ${manrope.variable}${MODO_DEMO ? " com-demo" : ""}`}>
       <head>
         {/* Habilita animações de revelação somente quando há JavaScript */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
@@ -75,7 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <WhatsAppProvider>
           {MODO_DEMO && <FaixaDemo />}
           <Cabecalho />
-          <main id="conteudo" className="flex-1">
+          <main id="conteudo" className="flex-1 pt-[var(--topo)]">
             {children}
           </main>
           <Rodape />

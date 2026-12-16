@@ -12,17 +12,9 @@ import { BotaoWhatsApp } from "@/components/whatsapp/botao-whatsapp";
 export function Cabecalho() {
   const pathname = usePathname();
   const [aberto, setAberto] = useState(false);
-  const [rolou, setRolou] = useState(false);
   const botaoRef = useRef<HTMLButtonElement>(null);
   const painelRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const onScroll = () => setRolou(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   // Fecha o menu se o componente for ocultado (Activity / navegação)
   useLayoutEffect(() => () => setAberto(false), []);
@@ -58,28 +50,30 @@ export function Cabecalho() {
 
   const ativo = (href: string) => pathname === href || pathname.startsWith(href + "/");
   const fechar = () => setAberto(false);
-  const escuro = rolou || aberto;
 
   return (
     <>
     <header
       ref={headerRef}
-      className={`sticky top-0 z-50 transition-[background-color,border-color] duration-300 ${
-        escuro ? "border-b border-asfalto-700 bg-asfalto-950/92 backdrop-blur-md" : "border-b border-transparent bg-asfalto-950/0"
+      className={`fixed inset-x-0 top-[var(--demo-h)] z-50 transition-[background-color,border-color] duration-300 ${
+        aberto ? "border-b border-linha bg-noite" : "border-b border-transparent"
       }`}
     >
-      <div className="container-bl flex h-[var(--header-h)] items-center gap-6">
-        <Marca onNavigate={fechar} />
+      <div className="container-bl flex h-[var(--header-h)] items-center gap-3">
+        {/* Elementos em "cápsulas" sólidas: legíveis sobre qualquer cena */}
+        <div className="capsula pl-2 pr-4">
+          <Marca compacta onNavigate={fechar} />
+        </div>
 
-        <nav aria-label="Navegação principal" className="ml-auto hidden lg:block">
-          <ul className="flex items-center gap-8">
+        <nav aria-label="Navegação principal" className="capsula ml-auto hidden px-2 lg:block">
+          <ul className="flex items-center">
             {navegacao.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   aria-current={ativo(item.href) ? "page" : undefined}
-                  className={`link-ul py-2 text-[0.9375rem] font-semibold transition-colors ${
-                    ativo(item.href) ? "text-sinal-400" : "text-osso-50/85 hover:text-osso-50"
+                  className={`block px-3.5 py-2.5 text-[0.9375rem] font-semibold transition-colors ${
+                    ativo(item.href) ? "text-ouro" : "text-osso/85 hover:text-osso"
                   }`}
                 >
                   {item.rotulo}
@@ -89,15 +83,15 @@ export function Cabecalho() {
           </ul>
         </nav>
 
-        <div className="ml-auto flex items-center gap-2 lg:ml-6">
+        <div className="ml-auto flex items-center gap-2 lg:ml-0">
           <a
             href={`tel:${empresa.contato.telefoneE164}`}
-            className="hidden items-center gap-2 px-3 py-2 text-sm font-semibold text-osso-50/85 hover:text-osso-50 xl:flex"
+            className="capsula hidden h-12 items-center gap-2 px-4 text-sm font-semibold text-osso/85 hover:text-osso 2xl:flex"
           >
-            <Phone className="size-4 text-sinal-400" aria-hidden />
+            <Phone className="size-4 text-ouro" aria-hidden />
             {empresa.contato.telefoneExibicao}
           </a>
-          <Link href="/orcamento" className="btn btn-primary hidden sm:inline-flex">
+          <Link href="/orcamento" className="btn btn-primary hidden h-12 sm:inline-flex">
             Pedir orçamento <ArrowRight className="seta size-4" aria-hidden />
           </Link>
           <button
@@ -107,20 +101,19 @@ export function Cabecalho() {
             aria-expanded={aberto}
             aria-controls="menu-mobile"
             aria-label={aberto ? "Fechar menu" : "Abrir menu"}
-            className="grid size-12 place-items-center border border-asfalto-600 text-osso-50 transition-colors hover:border-osso-50 lg:hidden"
+            className="capsula grid size-12 place-items-center text-osso transition-colors hover:text-ouro lg:hidden"
           >
             {aberto ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
         </div>
       </div>
-
     </header>
       {/* Menu mobile em tela cheia */}
       <div
         id="menu-mobile"
         ref={painelRef}
         hidden={!aberto}
-        className="fixed inset-x-0 bottom-0 top-[var(--header-h)] z-[45] overflow-y-auto bg-asfalto-950 lg:hidden"
+        className="fixed inset-x-0 bottom-0 top-[var(--topo)] z-[45] overflow-y-auto bg-asfalto-950 lg:hidden"
       >
         <div className="container-bl flex min-h-full flex-col py-8 page-enter">
           <p className="label text-concreto-300">Menu</p>
