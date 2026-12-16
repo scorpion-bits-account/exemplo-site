@@ -730,8 +730,8 @@
 }
 .dst-campo select { appearance: none; padding-right: 1.6rem; background: linear-gradient(45deg, transparent 50%, #e8b54a 50%) right 0.55rem center / 0.5rem 0.5rem no-repeat, linear-gradient(135deg, #e8b54a 50%, transparent 50%) right 0.2rem center / 0.5rem 0.5rem no-repeat; }
 .dst-campo select option { background: #101010; color: #f5f3ee; font-style: normal; }
-.dst-campo input { width: 13ch; }
-.dst-campo-data input { width: 10.5ch; color-scheme: dark; }
+.dst-campo input { width: 15.5ch; }
+.dst-campo-data input { width: calc(12.5ch + 2.4rem); color-scheme: dark; }
 .dst-campo input::placeholder { color: #8f8c86; opacity: 1; }
 .dst-campo select:focus-visible, .dst-campo input:focus-visible { outline: none; border-bottom-color: var(--color-ouro); }
 .dst-campo select[aria-invalid="true"] { border-bottom-color: var(--color-alerta); }
